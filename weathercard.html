@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Info Card — HTML & CSS</title>
+  <style>
+    :root{
+      --bg:#eef2f7;
+      --card-bg:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(250,250,255,0.85));
+      --accent:#4f46e5; /* indigo */
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 10px 30px rgba(18,25,45,0.08), 0 4px 8px rgba(18,25,45,0.04);
+      --radius:16px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Page layout */
+    html,body{height:100%;}
+    body{
+      margin:0; display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(180deg, #e6eefc 0%, #f6f9ff 100%);
+      color: #0f172a; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+
+    /* Centering container */
+    .center {
+      display:flex; align-items:center; justify-content:center; width:100%; max-width:420px;
+    }
+
+    /* Card */
+    .weather-card{
+      width:100%; background:var(--card-bg);
+      border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:18px; display:flex; gap:16px; align-items:center;
+      backdrop-filter: blur(6px) saturate(120%);
+      border:1px solid rgba(15,23,42,0.04);
+    }
+
+    /* Icon area */
+    .weather-icon{
+      flex:0 0 96px; height:96px; display:flex; align-items:center; justify-content:center;
+      border-radius:12px; background: linear-gradient(135deg,#ffffff, #f3f6ff);
+      box-shadow: 0 6px 18px rgba(79,70,229,0.08), inset 0 -3px 8px rgba(79,70,229,0.03);
+    }
+
+    .weather-icon svg{ width:72px; height:72px; display:block; }
+
+    /* Text area */
+    .weather-info{flex:1; display:flex; flex-direction:column; gap:6px;}
+
+    .city-row{display:flex; align-items:center; gap:8px;}
+    .city{font-size:1.05rem; font-weight:600;}
+    .sub{font-size:0.85rem; color:var(--muted);} 
+
+    .temp-row{display:flex; align-items:baseline; gap:12px;}
+    .temp{font-size:2.25rem; font-weight:700; color:var(--accent);}
+    .feels{font-size:0.95rem; color:var(--muted);}
+
+    .desc{font-size:0.95rem; color:var(--muted); margin-top:4px;}
+
+    /* Tiny metadata row */
+    .meta{display:flex; gap:10px; color:var(--muted); font-size:0.85rem; margin-top:6px;}
+
+    /* Responsive tweaks */
+    @media (max-width:380px){
+      .weather-card{padding:12px; gap:10px}
+      .weather-icon{flex:0 0 72px; height:72px}
+      .weather-icon svg{width:56px;height:56px}
+      .temp{font-size:1.6rem}
+    }
+
+    /* Utility: simple animated float */
+    .floaty{transform-origin:center; animation:float 6s ease-in-out infinite}
+    @keyframes float{ 0%{transform:translateY(0)} 50%{transform:translateY(-6px)} 100%{transform:translateY(0)} }
+  </style>
+</head>
+<body>
+  <div class="center">
+    <!-- Weather Card (HTML only) -->
+    <article class="weather-card" role="region" aria-label="Current weather">
+
+      <!-- Icon block: swap the inner SVG for different conditions (sun, cloud, rain, snow) -->
+      <div class="weather-icon floaty" aria-hidden="true">
+        <!-- Example: Partly Cloudy with Sun (inline SVG, pure CSS/HTML) -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="gSun" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#FFD166" />
+              <stop offset="100%" stop-color="#FFB703" />
+            </linearGradient>
+            <linearGradient id="gCloud" x1="0" x2="1">
+              <stop offset="0%" stop-color="#E6EEF8" />
+              <stop offset="100%" stop-color="#D1D9EE" />
+            </linearGradient>
+          </defs>
+
+          <!-- Sun -->
+          <g transform="translate(14,10)">
+            <circle cx="12" cy="12" r="8" fill="url(#gSun)" />
+            <!-- rays -->
+            <g stroke="#FFD166" stroke-width="1.8" stroke-linecap="round">
+              <line x1="12" y1="-6" x2="12" y2="-12" />
+              <line x1="12" y1="36" x2="12" y2="42" />
+              <line x1="-6" y1="12" x2="-12" y2="12" />
+              <line x1="36" y1="12" x2="42" y2="12" />
+            </g>
+          </g>
+
+          <!-- Cloud overlapping -->
+          <g transform="translate(20,26)">
+            <path d="M2 14c0-5.5 4.5-10 10-10 2.9 0 5.5 1.2 7.4 3.1C22.8 6.6 25.3 6 28 6c6.1 0 11 4.9 11 11v1H2v-4z" fill="url(#gCloud)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Info block: city, temp, description -->
+      <div class="weather-info">
+        <div class="city-row">
+          <div>
+            <div class="city">Bengaluru</div>
+            <div class="sub">Karnataka, India • Updated: Aug 12, 2025</div>
+          </div>
+        </div>
+
+        <div class="temp-row">
+          <div class="temp">29°C</div>
+          <div class="feels">Feels like 31°C</div>
+        </div>
+
+        <div class="desc">Partly cloudy — light breeze from the SE</div>
+
+        <div class="meta" aria-hidden="true">
+          <div>Humidity: 68%</div>
+          <div>Wind: 9 km/h</div>
+          <div>UV: Moderate</div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <!--
+    How to use / customize (HTML only):
+    - To change icon: replace inner SVG with one of the other condition SVGs below
+    - To change city/temp/desc: edit the corresponding text nodes
+    - The SVGs are intentionally inline so you can recolor or animate them with CSS
+  -->
+
+  <!-- Additional SVG variants (kept commented for quick swap) -->
+  <!--
+  -- Sunny
+  <svg viewBox="0 0 64 64"> ... </svg>
+
+  -- Rain
+  <svg viewBox="0 0 64 64"> ... </svg>
+
+  -- Snow
+  <svg viewBox="0 0 64 64"> ... </svg>
+  -->
+
+</body>
+</html>
